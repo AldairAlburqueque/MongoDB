@@ -1,0 +1,36 @@
+use("baticell_store");
+
+// Listado del nombre y apellido del cliente concatenado, el nombre del producto que ha comprado, la cantidad y el precio unitario.
+
+db.clients
+  .aggregate([
+    // 1. Descomprime el arreglo historialCompras (1 documento por cada compra)
+    {
+      $unwind: "$historialCompras",
+    },
+    // 2. Une con la colección products usando el nombre del producto
+    {
+      $lookup: {
+        from: "products",
+        localField: "historialCompras.producto",
+        foreignField: "nombre",
+        as: "infoProducto",
+      },
+    },
+    // 3. Convierte el arreglo infoProducto en un objeto simple
+    {
+      $unwind: "$infoProducto",
+    },
+    // 4. Proyecta el resultado final con el nombre concatenado
+    {
+      $project: {
+        _id: 0,
+        cliente: { $concat: ["$nombre", " ", "$apellidos"] },
+        producto: "$historialCompras.producto",
+        cantidad: "$historialCompras.cantidad",
+        precioUnitario: "$infoProducto.precio",
+      },
+    },
+  ])
+  .toArray();
+// db.clients.find();
