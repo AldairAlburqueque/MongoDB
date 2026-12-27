@@ -1,0 +1,19 @@
+use("dbTechStore");
+
+//1- Listar los tres primeros documentos de equipos
+db.equipos.find().limit(3);
+
+//2- Listar los dos primeros documentos de clientes
+db.clientes.find().limit(2);
+
+//3- Listar solamente los atributos: nombre, apellido, celular y categorías de interés de los clientes.
+db.clientes.find(
+  {},
+  { Nombre: 1, Apellido: 1, Celular: 1, Categoria_de_interes: 1 }
+);
+
+//4.	Listar los equipos cuya cantidad de stock sea igual o mayor que 100
+db.equipos.find({ Stock: { $gte: 100 } });
+
+db.equipos.find();
+db.clientes.find();

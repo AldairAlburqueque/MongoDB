@@ -1,0 +1,41 @@
+use("baticell_store_01");
+
+//Sentencia mongodb que modifique el email, el apellido, el número de teléfono y dirección de tres clientes.
+
+db.clients.updateOne(
+  { _id: 1 },
+  {
+    $set: {
+      email: "jorgerojas@gmail.com",
+      apellidos: "Rojas Parodi",
+      telefono: "999911122",
+      direccion: "Av Las Torres",
+    },
+  }
+);
+
+db.clients.updateOne(
+  { _id: 2 },
+  {
+    $set: {
+      email: "juanmena@gmail.com",
+      apellidos: "Mena Gonzales",
+      telefono: "977913123",
+      direccion: "Av Los Cocos",
+    },
+  }
+);
+
+db.clients.updateOne(
+  { _id: 3 },
+  {
+    $set: {
+      email: "mariopalacios@gmail.com",
+      apellidos: "Palacios Gutierrez",
+      telefono: "912345678",
+      direccion: "Av Las Rosas",
+    },
+  }
+);
+
+db.clients.find();

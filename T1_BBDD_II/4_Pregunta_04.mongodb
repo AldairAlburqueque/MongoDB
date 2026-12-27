@@ -1,0 +1,31 @@
+use("dbTechStore");
+//
+
+db.equipos.find();
+db.clientes.find();
+
+//1 •	Elimine un documento de la colección equipos a través de “_id”. Se eliminó a Tablet Lenovo
+db.equipos.deleteOne({ _id: ObjectId("67f6062701d37f80f0d7d74d") });
+
+db.equipos.find();
+
+//2 •	Elimine los documentos de los equipos cuyas cantidades de stock sea 30.
+db.equipos.deleteMany({ Stock: 30 });
+
+//3 •	Elimine en la colección clientes los datos de María López
+db.clientes.deleteOne({
+  Nombre: "María",
+  Apellido: "López",
+});
+
+//Listar clientes
+db.clientes.find();
+
+//4 •	Elimine todos los documentos de los equipos.
+db.equipos.deleteMany({});
+
+//Listar equipos
+db.equipos.find();
+
+//5 •	Elimine la colección clientes.
+db.clientes.drop();

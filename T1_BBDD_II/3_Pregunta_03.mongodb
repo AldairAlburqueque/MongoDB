@@ -1,0 +1,50 @@
+use("dbTechStore");
+//
+
+db.equipos.find();
+db.clientes.find();
+
+//1.1 •	Actualice el nombre del equipo: Monitor LG por Monitor Samsung
+db.equipos.updateOne(
+  { Nombre: "Monitor LG" },
+  {
+    $set: { Nombre: "Monitor Samsung" },
+  }
+);
+
+//Listar MonitorSansung
+db.equipos.find({ Nombre: "Monitor Samsung" });
+
+//1.2 •	Actualice el precio de la Tablet Lenovo de 1750 a 2350.
+db.equipos.updateOne(
+  { Nombre: "Tablet Lenovo" },
+  {
+    $set: { Precio: 2350 },
+  }
+);
+
+//Listar Tablet Lenovo
+db.equipos.find({ Nombre: "Tablet Lenovo" });
+
+//CLIENTES
+//2.1 •	Actualice la fecha de nacimiento de Ana Gómez por 06/06/2006
+db.clientes.updateOne(
+  { Nombre: "Ana", Apellido: "Gómez" },
+  {
+    $set: { Fecha_de_Nacimiento: "06/06/2006" },
+  }
+);
+
+//Listar nacimiento de Ana Gómez
+db.clientes.find({ Nombre: "Ana", Apellido: "Gómez" });
+
+//2.2 •	Actualice el número de celular de Juan Pérez por: 989654333
+db.clientes.updateOne(
+  { Nombre: "Juan", Apellido: "Pérez" },
+  {
+    $set: { Celular: 989654333 },
+  }
+);
+
+//Listar numero actualizado
+db.clientes.find({ Nombre: "Juan", Apellido: "Pérez" });

@@ -1,0 +1,33 @@
+use("baticell_store2");
+
+db.products
+  .find(
+    {
+      $and: [
+        { "especificaciones.ram": "8 GB" },
+        { precio_unitario: { $gt: 800 } },
+        { cantidad: { $gte: 30 } },
+      ],
+    },
+    {
+      _id: 1,
+      nombre: 1,
+      descripcion: 1,
+      marca: 1,
+      especificaciones: 1,
+    }
+  )
+  .sort({ marca: -1 });
+
+2.2;
+db.products.find({
+  $and: [
+    {
+      $or: [
+        { precio_unitario: { $lte: 900 } },
+        { coloresDisponibles: "Negro" },
+      ],
+    },
+    { marca: "OnePlus" },
+  ],
+});

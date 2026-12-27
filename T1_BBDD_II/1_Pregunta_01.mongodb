@@ -1,0 +1,87 @@
+//1.
+use("dbTechStore");
+
+//
+db.equipos.find();
+db.clientes.find();
+
+//2.
+db.equipos.insertOne({
+  Nombre: "Laptop Asus",
+  Categoria: "Portátiles",
+  Precio: 2500,
+  Stock: 30,
+  Accesorios: ["Cargador", "Funda de proteción", "Ratón inalámbrico"],
+});
+db.equipos.insertOne({
+  Nombre: "Monitor LG",
+  Categoria: "Monitores",
+  Precio: 999,
+  Stock: 20,
+  Accesorios: ["Cable HDMI", "Base ajustable", "Adaptador de corriente"],
+});
+db.equipos.insertOne({
+  Nombre: "Teclado Logitech",
+  Categoria: "Teclado",
+  Precio: 180,
+  Stock: 30,
+  Accesorios: ["Reposamuñecas", "Extractor de teclas", "Cable USB desmontable"],
+});
+db.equipos.insertOne({
+  Nombre: "Impresora Epson",
+  Categoria: "Impresoras",
+  Precio: 1230,
+  Stock: 100,
+  Accesorios: ["Cartucho de tóner", "Cable USB", "Manual de usuario"],
+});
+db.equipos.insertOne({
+  Nombre: "Tablet Lenovo",
+  Categoria: "Tablets",
+  Precio: 1750,
+  Stock: 300,
+  Accesorios: ["Cargador rapido", "Funda protectora", "Lápiz táctil"],
+});
+
+//3.
+db.clientes.insertMany([
+  {
+    Codigo: "001",
+    Nombre: "Juan",
+    Apellido: "Pérez",
+    Fecha_de_Nacimiento: "15/051990",
+    Celular: 987654321,
+    Categoria_de_interes: ["Laptops", "Monitores", "Impresoras"],
+  },
+  {
+    Codigo: "002",
+    Nombre: "Ana",
+    Apellido: "Gómez",
+    Fecha_de_Nacimiento: null,
+    Celular: 987654322,
+    Categoria_de_interes: ["Tablets", "Teclados", "Ratones", "Monitores"],
+  },
+  {
+    Codigo: "003",
+    Nombre: "Luis",
+    Apellido: "Martinez",
+    Fecha_de_Nacimiento: "30/11/1988",
+    Celular: 987654323,
+    Categoria_de_interes: ["Laptops", "Accesorios", "Impresoras", "Teclados"],
+  },
+  {
+    Codigo: "004",
+    Nombre: "María",
+    Apellido: "López",
+    Fecha_de_Nacimiento: "17/02/1988",
+    Celular: null,
+    Categoria_de_interes: ["Impresoras", "Monitores", "Proyectores"],
+  },
+  {
+    Codigo: "005",
+    Nombre: "Sofía",
+    Apellido: "Ramírez",
+    Fecha_de_Nacimiento: "25/09/1993",
+    Celular: 987654326,
+    Categoria_de_interes: ["Tablets", "Accesorios", "Sotfware", "Monitores"],
+  },
+]);

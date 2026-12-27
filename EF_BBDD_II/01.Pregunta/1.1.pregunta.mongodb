@@ -1,0 +1,49 @@
+use("baticell_store_01");
+
+//Inserte de forma masiva 5 nuevos clientes (dos de estado civil soltero y dos de estado civil casado y otro sin estado). Estos nuevos documentos deben tener valores correlativos (1, 2, 3, 4 y 5) al _id.
+db.clients.insertMany([
+  {
+    _id: 1,
+    nombre: "Jorge",
+    apellidos: "Rojas",
+    email: "jorgero@gmail.com",
+    telefono: 987654321,
+    direccion: "Av Arequipa, calle 5",
+    estadoCivil: "Soltero",
+  },
+  {
+    _id: 2,
+    nombre: "Juan",
+    apellidos: "Mena",
+    email: "juan@gmail.com",
+    telefono: 987654567,
+    direccion: "Calle Los Angeles 43",
+    estadoCivil: "Soltero",
+  },
+  {
+    _id: 3,
+    nombre: "Mario",
+    apellidos: "Palacios",
+    email: "mario@gmail.com",
+    telefono: 987654322,
+    direccion: "Calle San Jose 92",
+    estadoCivil: "Casado",
+  },
+  {
+    _id: 4,
+    nombre: "Oscar",
+    apellidos: "Blanco",
+    email: "oscar@gmail.com",
+    telefono: 999654321,
+    direccion: "Av El Sol 823",
+    estadoCivil: "Casado",
+  },
+  {
+    _id: 5,
+    nombre: "Ana",
+    apellidos: "Atoche",
+    email: "ana@gmail.com",
+    telefono: 987994329,
+    direccion: "Calle Verde 43",
+  },
+]);

@@ -1,0 +1,6 @@
+use("baticell_store_01");
+
+//Elimine el último cliente ingresado.
+// db.clients.deleteOne({ _id: 5 });
+
+db.clients.find();

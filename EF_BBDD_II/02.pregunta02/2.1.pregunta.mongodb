@@ -1,0 +1,20 @@
+use("baticell_store");
+
+//Listar todos los productos de Sistemas Operativo Android 10, debe mostrar: nombre, descripción, precio_unitario y categoría
+
+db.products.aggregate([
+  {
+    $match: {
+      "especificaciones.sistema_operativo": "Android 10",
+    },
+  },
+  {
+    $project: {
+      _id: 0,
+      nombre: 1,
+      descripcion: 1,
+      precio_unitario: 1,
+      categoria: 1,
+    },
+  },
+]);
